@@ -27,7 +27,7 @@ Pre-Depends: ${misc:Pre-Depends}
 Depends: ${misc:Depends},
          pkgconf,
          libpq-dev (>= 8.0.3-1),
-         ${package_prefix}libpqxx-8.0 (= ${binary:Version})
+         ${package_prefix}libpqxx-7.10 (= ${binary:Version})
 Suggests: ${package_prefix}libpqxx-doc
 Description: C++ library to connect to PostgreSQL (development files)
  C++ library to enable user programs to communicate with
@@ -49,8 +49,8 @@ Description: C++ library to connect to PostgreSQL (documentation)
  .
  This package contains documentation and examples.
 
-Package: ${package_prefix}libpqxx-8.0
-Replaces: ${package_prefix}libpqxx-8.0
+Package: ${package_prefix}libpqxx-7.10
+Replaces: ${package_prefix}libpqxx-7.10
 Architecture: any
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${misc:Depends},

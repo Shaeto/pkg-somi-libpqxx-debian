@@ -5,8 +5,8 @@ else
   PACKAGE_PREFIX = $(PACKAGE_OWNER)-
 endif
 PACKAGE_NAME ?= $(PACKAGE_PREFIX)libpqxx
-PACKAGE_VERSION ?= 8.0.2
-PACKAGE_SRC ?= https://github.com/jtv/libpqxx/archive/refs/tags/8.0.2.tar.gz
+PACKAGE_VERSION ?= 7.10.7
+PACKAGE_SRC ?= https://github.com/jtv/libpqxx/archive/refs/tags/7.10.7.tar.gz
 PACKAGE_FILE = $(PACKAGE_OWNER)-libpqxx-$(PACKAGE_VERSION).tar.gz
 FILENAME = SOURCES/$(PACKAGE_FILE)
 

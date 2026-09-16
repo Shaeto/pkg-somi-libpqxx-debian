@@ -1,6 +1,6 @@
-${package_prefix}libpqxx (8.0.2-1) stable; urgency=medium
+${package_prefix}libpqxx (7.10.7-1) stable; urgency=medium
 
-  * New upstream version 8.0.2
+  * New upstream version 7.10.7
 
  -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Wed, 16 Sep 2026 12:21:00 +0300
 
