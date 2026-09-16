@@ -1,0 +1,3 @@
+doc/doxygen-html    usr/share/doc/${package_prefix}libpqxx-doc
+test/*.cxx          usr/share/doc/${package_prefix}libpqxx-doc/examples
+test/*.hxx          usr/share/doc/${package_prefix}libpqxx-doc/examples

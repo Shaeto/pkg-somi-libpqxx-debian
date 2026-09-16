@@ -1,0 +1,5 @@
+debian/tmp/usr/include/${package_owner}
+debian/tmp/usr/lib/*/${package_owner}/libpqxx.la
+debian/tmp/usr/lib/*/${package_owner}/libpqxx.so
+debian/tmp/usr/lib/*/pkgconfig
+debian/tmp/usr/lib/*/${package_owner}/libpqxx.a

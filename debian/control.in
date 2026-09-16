@@ -1,0 +1,62 @@
+Source: ${package_prefix}libpqxx
+Section: libs
+Priority: optional
+Maintainer: Debian PostgreSQL team <team+postgresql@tracker.debian.org>
+Uploaders: Marcin Kulisz <debian@kulisz.net>,
+           Teus Benschop <teusbenschop@debian.org>,
+           Maarten van Geijn <debian@mvangeijn.nl>
+Build-Depends: debhelper-compat (= 13),
+               libpq-dev (>= 8.0.3),
+               chrpath,
+               libtool,
+               python3-all,
+               autoconf-archive
+Build-Depends-Indep: doxygen,
+                     xmlto,
+                     graphviz
+Standards-Version: 4.6.2
+Vcs-Git: https://salsa.debian.org/debian/libpqxx.git
+Vcs-Browser: https://salsa.debian.org/debian/libpqxx
+Homepage: https://github.com/jtv/libpqxx/
+Rules-Requires-Root: no
+
+Package: ${package_prefix}libpqxx-dev
+Section: libdevel
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends},
+         pkgconf,
+         libpq-dev (>= 8.0.3-1),
+         ${package_prefix}libpqxx-8.0 (= ${binary:Version})
+Suggests: ${package_prefix}libpqxx-doc
+Description: C++ library to connect to PostgreSQL (development files)
+ C++ library to enable user programs to communicate with
+ the PostgreSQL database back-end.
+ .
+ This package contains header files for linking against libpqxx. Obsoletes
+ the libpqpp-dev package.
+
+Package: ${package_prefix}libpqxx-doc
+Section: doc
+Architecture: all
+Multi-Arch: foreign
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends},
+Suggests: ${package_prefix}libpqxx-dev (>= ${binary:Version})
+Description: C++ library to connect to PostgreSQL (documentation)
+ C++ library to enable user programs to communicate with
+ the PostgreSQL database back-end.
+ .
+ This package contains documentation and examples.
+
+Package: ${package_prefix}libpqxx-8.0
+Replaces: ${package_prefix}libpqxx-8.0
+Architecture: any
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
+Description: C++ library to connect to PostgreSQL
+ C++ library to enable user programs to communicate with
+ the PostgreSQL database back-end. The database back-end can
+ be local or it may be on another machine, accessed via
+ TCP/IP. This package obsoletes the libpqpp package.

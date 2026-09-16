@@ -1,0 +1,9 @@
+--- a/libpqxx.pc.in	2025-12-31 14:38:09.000000000 +0300
++++ b/libpqxx.pc.in	2026-01-22 21:40:29.735897033 +0300
+@@ -7,5 +7,5 @@
+ Description: C++ client API for the PostgreSQL database management system.
+ Version: @VERSION@
+ Requires.private: libpq
+-Libs: -L${libdir} -lpqxx
++Libs: -L${libdir} -lpqxx -Wl,-rpath,${libdir}
+ Cflags: -I${includedir}

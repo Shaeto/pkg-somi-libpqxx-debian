@@ -1,0 +1,8 @@
+Name: libpqxx
+Repository: https://github.com/jtv/libpqxx.git
+Repository-Browse: https://github.com/jtv/libpqxx
+Bug-Submit: https://github.com/jtv/libpqxx/issues
+Bug-Database: https://github.com/jtv/libpqxx/issues
+Changelog: https://github.com/jtv/libpqxx/releases
+Documentation: https://libpqxx.readthedocs.io/8.0.2/
+FAQ: https://pqxx.org/development/libpqxx/faq/
