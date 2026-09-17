@@ -1,16 +1,16 @@
-${package_prefix}libpqxx (7.10.7-1) stable; urgency=medium
+${package_prefix}libpqxx (7.10.7-1) unstable; urgency=medium
 
   * New upstream version 7.10.7
 
  -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Wed, 16 Sep 2026 12:21:00 +0300
 
-${package_prefix}libpqxx (7.10.5-1) stable; urgency=medium
+${package_prefix}libpqxx (7.10.5-1) unstable; urgency=medium
 
   * New upstream version 7.10.5
 
  -- Evgeny Sabelskiy <evgeny.sabelskiy@yandex.ru>  Thu, 22 Jan 2026 19:41:49 +0300
 
-${package_prefix}libpqxx (7.9.2-1) stable; urgency=medium
+${package_prefix}libpqxx (7.9.2-1) unstable; urgency=medium
 
   * libpqxx NS-SOMI specific version 7.9.2
   * Add code signing
