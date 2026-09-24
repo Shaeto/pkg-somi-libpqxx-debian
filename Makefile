@@ -1,4 +1,4 @@
-PACKAGE_OWNER ?= somi
+PACKAGE_OWNER ?=
 ifeq ($(PACKAGE_OWNER),)
   PACKAGE_PREFIX =
 else
@@ -7,7 +7,7 @@ endif
 PACKAGE_NAME ?= $(PACKAGE_PREFIX)libpqxx
 PACKAGE_VERSION ?= 7.10.7
 PACKAGE_SRC ?= https://github.com/jtv/libpqxx/archive/refs/tags/7.10.7.tar.gz
-PACKAGE_FILE = $(PACKAGE_OWNER)-libpqxx-$(PACKAGE_VERSION).tar.gz
+PACKAGE_FILE = $(PACKAGE_PREFIX)libpqxx-$(PACKAGE_VERSION).tar.gz
 FILENAME = SOURCES/$(PACKAGE_FILE)
 
 sources: $(FILENAME)
@@ -32,22 +32,6 @@ prepare: control-stamp
 	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
 	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
 	    $$f.in > $$f ; rm -f $$f.in ; done
-	cd build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)/debian ; for f in $$(ls -1 *.dirs); do sed \
-	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
-	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
-	    $$f > $(PACKAGE_PREFIX)$$f ; rm -f $$f ; done
-	cd build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)/debian ; for f in $$(ls -1 *.install); do sed \
-	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
-	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
-	    $$f > $(PACKAGE_PREFIX)$$f ; rm -f $$f ; done
-	cd build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)/debian ; for f in $$(ls -1 *.docs); do sed \
-	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
-	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
-	    $$f > $(PACKAGE_PREFIX)$$f ; rm -f $$f ; done
-	cd build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)/debian ; for f in $$(ls -1 *.doc-base); do sed \
-	    -e "s/\$${package_owner}/$(PACKAGE_OWNER)/g" \
-	    -e "s/\$${package_prefix}/$(PACKAGE_PREFIX)/g" \
-	    $$f > $(PACKAGE_PREFIX)$$f ; rm -f $$f ; done
 
 deb: sources prepare
 	@if [ -n "$$DH_BSIGN_KEYID" ]; then sudo apt-get install --no-install-recommends -y bsign ; fi
