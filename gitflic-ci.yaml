@@ -2,7 +2,7 @@ variables:
   COMPANY_ALIAS: "novoscript"
   DEB_COMPONENT: "main"
   REGISTRY_URL: "registry.gitflic.ru"
-  PACKAGE_NAME: "somi-libpqxx"
+  PACKAGE_NAME: "libpqxx"
   BUILD_DIR: "build_output"
 
 workflow:
