@@ -42,8 +42,8 @@ override_dh_auto_test:
 override_dh_install:
 	## cleaning up dependency_libs filed in *.la files
 	sed -i "/dependency_libs/ s/'.*'/''/" `find . -name '*.la'`
-	#mv -f debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/${package_owner}/pkgconfig debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/
-	#mv -f debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/pkgconfig/libpqxx.pc debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/pkgconfig/${package_prefix}libpqxx.pc
+	mv -f debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/${package_owner}/pkgconfig debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)/
+	mv -f debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)//pkgconfig/libpqxx.pc debian/tmp/usr/lib/$(DEB_TARGET_MULTIARCH)//pkgconfig/${package_prefix}libpqxx.pc
 	dh_install
 
 override_dh_makeshlibs:
