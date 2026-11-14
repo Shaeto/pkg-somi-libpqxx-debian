@@ -5,6 +5,8 @@ tokens:
 
 workflows:
   build-deb:
+    runs_on: self-hosted
+
     tasks:
       - name: build-deb-task
         run_as_root: true
