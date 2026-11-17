@@ -129,12 +129,20 @@ workflows:
 
                 for file in $(find "$TARGET_DIR" -name "*.deb"); do
                   echo "==> Загрузка пакета: $file -> Реестр Yandex Cloud (${DISTRO}/${DEB_COMPONENT})"
+                  curl_exit=0
                   curl \
+                    --fail-with-body \
+                    --silent \
+                    --show-error \
                     --url-query "dist=${DISTRO}" \
                     --url-query "comp=${DEB_COMPONENT}" \
                     --user "${REGISTRY_USERNAME}:${REGISTRY_PASSWORD}" \
                     --upload-file "${file}" \
-                    "${REGISTRY_URL}/upload/"
+                    "${REGISTRY_URL}/upload/" || curl_exit=$?
+                  if [ "${curl_exit}" -ne 0 ]; then
+                    echo "Ошибка: пакет ${file} не загружен, curl завершился с кодом ${curl_exit}" >&2
+                    exit "${curl_exit}"
+                  fi
                   echo ""
                   echo "Успешно отправлен."
                 done
