@@ -65,11 +65,7 @@ workflows:
 
                   echo "==> Повышаем приоритет репозитория проекта..."
                   mkdir -p /etc/apt/preferences.d
-                  cat << EOF | tee /etc/apt/preferences.d/somi.pref
-                  Package: *
-                  Pin: origin ${REGISTRY_HOST}
-                  Pin-Priority: 1000
-                  EOF
+                  printf 'Package: *\nPin: origin %s\nPin-Priority: 1000\n' "${REGISTRY_HOST}" | tee /etc/apt/preferences.d/somi.pref
                 else
                   echo "Репозиторий ${REGISTRY_URL} ${DISTRO} main недоступен или не существует, пропускаем."
                 fi
