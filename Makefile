@@ -6,7 +6,7 @@ else
 endif
 PACKAGE_NAME ?= $(PACKAGE_PREFIX)libpqxx
 PACKAGE_VERSION ?= 7.10.7
-PACKAGE_SRC ?= https://github.com
+PACKAGE_SRC ?= https://github.com/jtv/libpqxx/archive/refs/tags/7.10.7.tar.gz
 PACKAGE_FILE = $(PACKAGE_PREFIX)libpqxx-$(PACKAGE_VERSION).tar.gz
 FILENAME = SOURCES/$(PACKAGE_FILE)
 
