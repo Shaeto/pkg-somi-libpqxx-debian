@@ -3,6 +3,17 @@ tokens:
     service_connection: registry-transport-service-connection
     scope: org
 
+# Автоматические запуски отключены: пустой список веток означает,
+# что триггер push не срабатывает никогда. Запуск — только вручную
+# из интерфейса SourceCraft (CI/CD → Новый запуск).
+on:
+  push:
+    - workflows:
+        - build-debian-trixie
+        - build-debian-alse18
+      filter:
+        branches: []
+
 workflows:
   # Базовый переиспользуемый шаблон сборки
   build-deb-template:
