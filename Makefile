@@ -12,11 +12,11 @@ FILENAME = SOURCES/$(PACKAGE_FILE)
 
 # --- Определение дистрибутива из /etc/os-release ---
 OS_ID := $(shell . /etc/os-release && echo $$ID)
-OS_VERSION := $(shell . /etc/os-release && echo $$VERSION_ID)
+OS_VERSION := $(shell . /etc/os-release && v=$${VERSION_ID:-$$VERSION_CODENAME} && echo $${v%%_*})
 OS_CODENAME := $(shell . /etc/os-release && echo $$VERSION_CODENAME)
 
 DIST_SUFFIX ?= ~$(OS_ID)$(OS_VERSION)
-DIST_NAME ?= $(if $(OS_CODENAME),$(OS_CODENAME),unstable)
+DIST_NAME ?= unstable
 
 BUILD_DIR = build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)
 
