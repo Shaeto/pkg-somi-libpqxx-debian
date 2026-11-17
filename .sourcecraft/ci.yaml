@@ -3,15 +3,6 @@ tokens:
     service_connection: registry-transport-service-connection
     scope: org
 
-# Определяем триггеры для запуска всех нужных ОС
-on:
-  push:
-    - workflows:
-        - build-debian-trixie
-        - build-debian-alse18
-      filter:
-        branches: ["main"]
-
 workflows:
   # Базовый переиспользуемый шаблон сборки
   build-deb-template:
