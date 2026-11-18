@@ -36,7 +36,7 @@ prepare: control-stamp
 	rm -rf build
 	mkdir -p $(BUILD_DIR)
 	ln -s ../../SOURCES/$(PACKAGE_FILE) build/deb/$(PACKAGE_NAME)_$(PACKAGE_VERSION).orig.tar.gz
-	tar -xzf SOURCES/$(PACKAGE_FILE) -C $(BUILD_DIR) --strip-components=1
+	tar --no-same-owner -xzf SOURCES/$(PACKAGE_FILE) -C $(BUILD_DIR) --strip-components=1
 	cp -af debian $(BUILD_DIR)/
 	
 	# Обработка .in файлов
