@@ -13,6 +13,11 @@ FILENAME = SOURCES/$(PACKAGE_FILE)
 DIST_SUFFIX ?=
 DIST_NAME ?= unstable
 
+BUILD_NPROC ?= 16
+REAL_NPROC := $(shell nproc)
+# Выбираем минимальное значение между BUILD_NPROC и REAL_NPROC
+JOBS := $(shell printf "%s\n%s\n" $(BUILD_NPROC) $(REAL_NPROC) | sort -n | head -n1)
+
 BUILD_DIR = build/deb/$(PACKAGE_NAME)-$(PACKAGE_VERSION)
 
 sources: $(FILENAME)
@@ -62,7 +67,8 @@ prepare: control-stamp
 deb: sources prepare
 	@if [ -n "$$DH_BSIGN_KEYID" ]; then sudo apt-get install --no-install-recommends -y bsign ; fi
 	cd $(BUILD_DIR) && sudo mk-build-deps -i -r -t "apt-get --no-install-recommends -y"
-	cd $(BUILD_DIR) && dpkg-buildpackage -uc -us -j$(shell nproc) -P$(PACKAGE_BUILD_PROFILES)
+	@echo "Используем потоков: $(JOBS) (лимит: $(BUILD_NPROC), доступно: $(REAL_NPROC))"
+	cd $(BUILD_DIR) && dpkg-buildpackage -uc -us -j$(JOBS)
 
 clean:
 	rm -f control-stamp
